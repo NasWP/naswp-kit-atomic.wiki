@@ -71,4 +71,71 @@ public $menus = array(
 ```
 Ukázka definice složitější proměnné pro náhrady menu dle jazyka.
 
+## Třídy
+Ve složce classes jsou umístěny jednotlivé třídy, které kit využívá. Ty přímo z Kitu poznáte podle prefixu naswp (např. class-**naswp**-lightbox.php). Třídy Kitu specifické pro danou šablonu mají navíc suffix se jmnénem Kitu - ty se typicka načítají již z functions.php (např. class-naswp-helpers-**atomic**.php).
 
+
+### class-naswp-kit-_<kit>_.php
+Tato třída je zodpovědná za načtení stylů a modifikací původní šablony. Narozdíl od dalších tříd se zde nastavují hooky v přímo konstruktoru. Typicky ji voláme přímo z functions.php.
+
+_TODO: zamyslet se, zda nebude lepší její funkcionalitu přenést do init() třídy helperů pro zachování stejného přístupu_
+
+```
+class NasWP_Kit_Atomic
+	{
+
+		public function __construct()
+		{
+			//načtení skriptů a stylů + čištění
+			add_action('wp_enqueue_scripts', array($this, 'script_css_loader'), 20);
+		}
+
+		public function script_css_loader()
+		{
+                    ...
+		}
+	}
+```
+
+### class-naswp-helpers-_<kit>_.php
+Tato třída zajišťuje "překlad" inicializace jednotlivých tříd helperů (rozšiřujících funkcí) na jednoduchá volání funkcí. Typicky ji voláme přímo z functions.php.
+
+```
+class NasWP_Helpers
+	{
+		public function ga($id)
+		{
+			require_once "class-naswp-ga.php";
+			$ga = new NasWP_GA($id);
+			$ga->init();
+		}
+        }
+```
+Ukázka inicializace helperu - zavolání jeho konstruktoru s parametru a zavolání metody init(). Ze strany uživatele je potřeba jen zavolat danou funkci a ta na pozadí zařídí inicializaci.
+
+### class-naswp-_<helper>_.php
+Třídy jednotlivých helperů - rozšiřujících funkcionalit.
+
+```
+	class NasWP_GA
+	{
+		public $id;
+
+		public function __construct($id)
+		{
+			$this->id = $id;
+		}
+
+		public function init()
+		{
+			add_action('wp_head', array($this, 'ga_code'));
+		}
+
+		public function ga_code()
+		{
+		...
+                }
+
+	}
+```
+Konstruktor třídy je pasivní - pouze nastavuje proměnné, nepouštíme v něm hooky. Jejich volání pak se pak děje v metodě init(). Je to proto, abychom mohli používat funkce z helperu bez znovuspuštění hooků. Lze to řešit například singletonem, ale takto je to dostatečně jednoduché a funkční.
