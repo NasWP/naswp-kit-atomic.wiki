@@ -53,5 +53,22 @@ $helpers->ga('UA-0');
 $helpers->colors($settings->colors, true, $settings->gradients, true);
 $helpers->lightbox();
 ```
-Aktivace jednotlivých helperů - jednoduché proměnné se mohou předávat přímo jako parametry, pro strukturované proměnné (nebo pro sdílen nastavení na více částech webu) je lepší využít jejich definici v settings.php.
+Aktivace jednotlivých helperů - jednoduché proměnné se mohou předávat přímo jako parametry, pro strukturované proměnné (nebo pro sdílení nastavení na více částech webu) je lepší využít jejich definici v settings.php.
+
+### settings.php
+Tento soubor slouží pro definici složitějších struktur a jejich případné sdílení na dalších částech webu. To se hodí například pro definici jazyků pro lokalizační helper, jehož nastavení sdílí pomocný MU plugin. Dalším důvodem pro používání tohoto souboru je, aby se zbytečně nenatahoval functions.php.
+
+Proměnné jsou schované ve třídě NasWP_Settings a pro jejich použití je nejprve třídu inicializovat následně k nim přistupovat přes ní (např. `$settings->languages`). Díky tomu můžeme používat jednoduché názvy proměnných bez obavy z kolize jmen v jiných částech webu. Při práci s vývojářským editorem se zároveň budou dobře doplňovat.
+```
+public $menus = array(
+			'en' => array(
+				'primary' => 4,
+			),
+			'de' => array(
+				'primary' => 5,
+			),
+		);
+```
+Ukázka definice složitější proměnné pro náhrady menu dle jazyka.
+
 
