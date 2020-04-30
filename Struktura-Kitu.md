@@ -38,8 +38,8 @@ $settings = new NasWP_Settings();
 Načtení složitějších proměnných pro konkrétní web.
 
 ```
-/* Načtení dostupných helperů pro konkrétní kit */
-require_once "classes/class-naswp-helpers-atomic.php";
+/* Načtení dostupných helperů */
+require_once "classes/class-naswp-helpers.php";
 $helpers = new NasWP_Helpers();
 ```
 Načtení třídy, která se stará o načtení jednotlivých helperů a jejich inicializaci abstrahuje do jednoduchého volání funkce.
@@ -72,10 +72,10 @@ public $menus = array(
 Ukázka definice složitější proměnné pro náhrady menu dle jazyka.
 
 ## Třídy
-Ve složce classes jsou umístěny jednotlivé třídy, které kit využívá. Ty přímo z Kitu poznáte podle prefixu naswp (např. class-**naswp**-lightbox.php). Třídy Kitu specifické pro danou šablonu mají navíc suffix se jmnénem Kitu - ty se typicka načítají již z functions.php (např. class-naswp-helpers-**atomic**.php).
+Ve složce classes jsou umístěny jednotlivé třídy, které kit využívá. Ty přímo z Kitu poznáte podle prefixu naswp (např. class-**naswp**-lightbox.php). Třídy Kitu specifické pro danou šablonu mají navíc suffix se jmnénem Kitu - ty se typicky načítají již z functions.php (např. class-naswp-kit-atomic.php).
 
 
-### class-naswp-kit-_<kit>_.php
+### class-naswp-kit-*.php
 Tato třída je zodpovědná za načtení stylů a modifikací původní šablony. Narozdíl od dalších tříd se zde nastavují hooky v přímo konstruktoru. Typicky ji voláme přímo z functions.php.
 
 _TODO: zamyslet se, zda nebude lepší její funkcionalitu přenést do init() třídy helperů pro zachování stejného přístupu_
@@ -97,7 +97,7 @@ class NasWP_Kit_Atomic
 	}
 ```
 
-### class-naswp-helpers-_<kit>_.php
+### class-naswp-helpers.php
 Tato třída zajišťuje "překlad" inicializace jednotlivých tříd helperů (rozšiřujících funkcí) na jednoduchá volání funkcí. Typicky ji voláme přímo z functions.php.
 
 ```
@@ -113,7 +113,7 @@ class NasWP_Helpers
 ```
 Ukázka inicializace helperu - zavolání jeho konstruktoru s parametru a zavolání metody init(). Ze strany uživatele je potřeba jen zavolat danou funkci a ta na pozadí zařídí inicializaci.
 
-### class-naswp-_<helper>_.php
+### class-naswp-*_.php
 Třídy jednotlivých helperů - rozšiřujících funkcionalit.
 
 ```
