@@ -8,7 +8,7 @@ Kit je složen z několika částí. Tou nejzásadnější je Child Theme z vybr
 * 📁 assets - zdroje: styly, skripty, fonty
 * 📁 classess - hlavní třídy Kitu a helperů
 * 📁 inc - soubory s pomocnými funkcemi
-* 📁 templates - rozšiřující page taemplates
+* 📁 templates - rozšiřující page templates
 
 ### functions.php
 Tento soubor je zodpovědný za načtení všech potřebných částí kitu. Snažíme se, aby byl poměrně krátký a přehledný.
